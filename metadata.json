@@ -1,0 +1,6 @@
+{
+  "name": "Sorteio do Clube de Leitura",
+  "description": "Sorteio aleatório de funções para encontros do clube de leitura com regras de distribuição obrigatória e opcional.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

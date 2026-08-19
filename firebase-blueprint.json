@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "SavedMeetingDraw": {
+      "title": "SavedMeetingDraw",
+      "description": "A recorded book club draw session for a specific meeting date",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the meeting draw record"
+        },
+        "meetingDate": {
+          "type": "string",
+          "description": "The date of the meeting in YYYY-MM-DD format",
+          "maxLength": 10
+        },
+        "bookTitle": {
+          "type": "string",
+          "description": "Optional title of the book or topic discussed",
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or comments about the meeting",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp in milliseconds when the record was created"
+        },
+        "results": {
+          "type": "array",
+          "description": "List of participant to role assignments"
+        }
+      },
+      "required": ["id", "meetingDate", "createdAt", "results"]
+    }
+  },
+  "firestore": {
+    "/saved_draws/{drawId}": {
+      "schema": "SavedMeetingDraw",
+      "description": "Collection of recorded book club draws and assigned roles"
+    }
+  }
+}

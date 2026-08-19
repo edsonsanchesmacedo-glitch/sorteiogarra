@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSavedDraw(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.meetingDate is string && data.meetingDate.size() <= 20
+        && data.createdAt is number
+        && data.results is list && data.results.size() > 0 && data.results.size() <= 30;
+    }
+
+    // Collection: saved_draws
+    match /saved_draws/{drawId} {
+      allow read: if true;
+      allow create: if isValidId(drawId) && isValidSavedDraw(request.resource.data);
+      allow update: if isValidId(drawId) && isValidSavedDraw(request.resource.data);
+      allow delete: if isValidId(drawId);
+    }
+  }
+}
